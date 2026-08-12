@@ -1,0 +1,50 @@
+## path to tools
+trimTools:  /opt/SAMtools/1.10/bin/samtools
+bwaTools:  /opt/BCFtools/1.10.2/bin/bcftools
+
+#environment
+mem_cores:  16
+
+## reference settings and paths to reference files ##
+genomeBuild:  mm10
+refFasta:  /home/hycho/dt_home/Ref/mm10/mm10.fa
+sample_reads: sample_info.csv
+samples: samples.csv
+## params for each step ##
+
+## trim params ##
+readsDirectory:  /home/hycho/dt_home/snakemake_test/data
+trimDirectory:  /home/hycho/dt_home/snakemake_test/trim
+minLength: 20
+
+#align(bwa) params
+bamDirectory:  /home/hycho/dt_home/snakemake_test/bamfiles
+alignCN:  "IGC"
+alignPL:  "ILLUMINA"
+
+#mark dup params
+picard_Mem:  32g
+picard_Stringency:  LENIENT
+picard_removeDup:  true
+picard_createIndex:  true
+picard_createSplitIndex:  true
+picardTools:  /opt/picard/2.21.1/picard.jar
+
+#GATK-BQSR params
+bqsrDirectory:  /home/hycho/dt_home/snakemake_test/BQSR
+gatk_Mem:  32g
+bqsr_SNP:  /home/hycho/dt_home/Ref/mm10/gatk_bundle/dbsnp.mm10.vcf
+bqsr_INDEL:  /home/hycho/dt_home/Ref/mm10/gatk_bundle/mgp.v5.indels.pass.chr.sort.vcf
+bqsr_MILLS:  NA
+bqsr_TARGET_INTERVAL:  /home/hycho/dt_home/Ref/mm10/gatk_bundle/Agilent_Mouse_AllExon.mm10.bed
+bqsr_INTERVAL_PADDING:  100
+bqsr_Knownsites: ['/home/hycho/dt_home/Ref/mm10/gatk_bundle/dbsnp.mm10.vcf','/home/hycho/dt_home/Ref/mm10/gatk_bundle/mgp.v5.indels.pass.chr.sort.vcf']
+
+#GATK-Mutect2 params
+callDirectory:  /home/hycho/dt_home/snakemake_test/call
+mutect2_Mem:  20g
+mutect2_resource:  NA
+mutect2_af_allele:  NA
+mutect2_soft_clipped:  true
+mutect2_interval_padding:  10
+mutect2_biallelic: NA

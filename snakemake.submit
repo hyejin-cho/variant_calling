@@ -1,0 +1,25 @@
+#!/bin/sh
+#SBATCH --job-name=snakemake_job
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=email@coh.org
+#SBATCH -n 16
+#SBATCH -N 1
+#SBATCH --mem=24G
+#SBATCH --output=snakemake_run_%j.log
+#SBATCH --time=96:00:00
+
+module load snakemake/5.2.4-foss-2018b-Python-3.6.6
+#module load Python
+module load cutadapt
+module load BWA
+module load samtools
+module load picard
+
+snakefile=$1
+
+#~/miniconda3/bin/snakemake -s $snakefile --cores 16
+
+snakemake -s $snakefile --cores 16
+#~/miniconda3/bin/snakemake --use-conda -s $snakefile --cores 16
+
+module purge

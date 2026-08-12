@@ -1,0 +1,9 @@
+samples:
+    COHP_48244
+    COHP_48245
+    COHP_48246
+    COHP_48247
+    
+pairings:
+  COHP_48246 :  COHP_48244
+  COHP_48247 :  COHP_48245
